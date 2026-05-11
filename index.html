@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainingsplan - 2x Gym Pro Woche</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        
+        .header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .stat-box h3 {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .stat-box .value {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+        
+        .training-week {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .training-day {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .day-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        
+        .day-content {
+            padding: 25px;
+        }
+        
+        .day-content h3 {
+            color: #667eea;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            border-left: 4px solid #667eea;
+            padding-left: 10px;
+        }
+        
+        .day-content h3:first-child {
+            margin-top: 0;
+        }
+        
+        .exercise {
+            background: #f8f9ff;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #764ba2;
+        }
+        
+        .exercise-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1.05em;
+        }
+        
+        .exercise-details {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        
+        .exercise-details span {
+            display: inline-block;
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+
+        .exercise-weight {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #d0d4f0;
+            flex-wrap: wrap;
+        }
+
+        .exercise-weight label {
+            color: #555;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .exercise-weight input {
+            width: 90px;
+            padding: 6px 10px;
+            border: 2px solid #e0e4ff;
+            border-radius: 6px;
+            font-size: 0.95em;
+            color: #333;
+            background: white;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .exercise-weight input:focus {
+            border-color: #667eea;
+        }
+
+        .exercise-weight .unit {
+            color: #666;
+            font-size: 0.9em;
+            margin-right: 5px;
+        }
+
+        .exercise-weight .saved-indicator {
+            color: #28a745;
+            font-size: 0.85em;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .exercise-weight .saved-indicator.show {
+            opacity: 1;
+        }
+
+        .tips {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .tips h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .tip {
+            background: #f8f9ff;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #764ba2;
+        }
+        
+        .tip h4 {
+            color: #764ba2;
+            margin-bottom: 8px;
+        }
+        
+        .tip p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        
+        .info-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .info-box strong {
+            color: #856404;
+        }
+        
+        .info-box p {
+            color: #856404;
+            margin-top: 8px;
+        }
+        
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .success-box strong {
+            color: #155724;
+        }
+        
+        .success-box p {
+            color: #155724;
+            margin-top: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .training-week {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .stats {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💪 Dein Persönlicher Trainingsplan</h1>
+            <p>2x Gym Pro Woche - Fettabbau durch Muskelaufbau</p>
+            <div class="stats">
+                <div class="stat-box">
+                    <h3>Trainingsfrequenz</h3>
+                    <div class="value">2x/Woche</div>
+                </div>
+                <div class="stat-box">
+                    <h3>Dauer pro Session</h3>
+                    <div class="value">~45 Min</div>
+                </div>
+                <div class="stat-box">
+                    <h3>Ziel</h3>
+                    <div class="value">15 kg</div>
+                </div>
+                <div class="stat-box">
+                    <h3>Strategie</h3>
+                    <div class="value">Muskel ↑</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="training-week">
+            <!-- TAG 1: BEINE -->
+            <div class="training-day">
+                <div class="day-header">📅 SPLIT 1: Beintraining (z.B. Montag)</div>
+                <div class="day-content">
+                    <h3>🔥 Warm-Up (5 Minuten)</h3>
+                    <div class="exercise">
+                        <div class="exercise-name">Laufband / Fahrrad</div>
+                        <div class="exercise-details">
+                            <span>⏱️ 5 min</span>
+                            <span>💪 leichte Intensität</span>
+                        </div>
+                    </div>
+                    
+                    <h3>🦵 Haupttraining (30-35 Minuten)</h3>
+
+                    <div class="exercise">
+                        <div class="exercise-name">1. Rückenstrecker (Hyperextension)</div>
+                        <div class="exercise-details">
+                            <span>📊 3 Sätze × 12-15 Wdh</span>
+                            <span>🔄 60 sec Pause</span>
+                            <p style="margin-top: 5px;">Stärkt den unteren Rücken - wichtig als Vorbereitung & Verletzungsschutz!</p>
+                        </div>
+                        <div class="exercise-weight">
+                            <label>⚖️ Aktuelles Gewicht:</label>
+                            <input type="number" step="0.5" min="0" data-exercise="rueckenstrecker-beine" placeholder="0">
+                            <span class="unit">kg</span>
+                            <span class="saved-indicator">✓ gespeichert</span>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <div class="exercise-name">2. Bauchpresse (Maschine)</div>
+                        <div class="exercise-details">
+                            <span>📊 3 Sätze × 12-15 Wdh</span>
+                            <span>🔄 60 sec Pause</span>
+                            <p style="margin-top: 5px;">Aktiviert die Core-Muskulatur - stabilisiert für die Beinübungen!</p>
+                        </div>
+                        <div class="exercise-weight">
+                            <label>⚖️ Aktuelles Gewicht:</label>
+                            <input type="number" step="0.5" min="0" data-exercise="bauchpresse-beine" placeholder="0">
+                            <span class="unit">kg</span>
+                            <span class="saved-indicator">✓ gespeichert</span>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <div class="exercise-name">3. Beinpresse</div>
+                        <div class="exercise-details">
+                            <span>📊 4 Sätze × 10-12 Wdh</span>
+                            <span>🔄 90 sec Pause</span>
+                            <p style="margin-top: 5px;">Schwere Phase - maximaler Muskelaufbau für Beine & Po!</p>
+                        </div>
+                        <div class="exercise-weight">
+                            <label>⚖️ Aktuelles Gewicht:</label>
+                            <input type="number" step="0.5" min="0" data-exercise="beinpresse" placeholder="0">
+                            <span class="unit">kg</span>
+                            <span class="saved-indicator">✓ gespeichert</span>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <div class="exercise-name">4. Beinstrecker</div>
+                        <div class="exercise-details">
+                            <span>📊 3 Sätze × 10-12 Wdh</span>
+                            <span>🔄 60 sec Pause</span>
+                            <p style="margin-top: 5px;">Isoliert den Quadrizeps (Vorderseite Oberschenkel)</p>
+                        </div>
+                        <div class="exercise-weight">
+                            <label>⚖️ Aktuelles Gewicht:</label>
+                            <input type="number" step="0.5" min="0" data-exercise="beinstrecker" placeholder="0">
+                            <span class="unit">kg</span>
+                            <span class="saved-indicator">✓ gespeichert</span>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <div class="exercise-name">5. Beinbeuger</div>
+                        <div class="exercise-details">
+                            <span>📊 3 Sätze × 10-12 Wdh</span>
+                            <span>🔄 60 sec Pause</span>
+                            <p style="margin-top: 5px;">Für die Hinterseite Oberschenkel (Beinbizeps)</p>
+                        </div>
+                        <div class="exercise-weight">
+                            <label>⚖️ Aktuelles Gewicht:</label>
+                            <input type="number" step="0.5" min="0" data-exercise="beinbeuger" placeholder="0">
+                            <span class="unit">kg</span>
+                            <span class="saved-indicator">✓ gespeichert</span>
+                        </div>
+                    </div>
+                    
+                    <h3>🏃 Cool-Down (5-10 Minuten)</h3>
+                    <div class="exercise">
+                        <div class="exercise-name">Dehnen + leichte Cardio</div>
+                        <div class="exercise-details">
+                            <span>⏱️ 5-10 min</span>
+                            <p style="margin-top: 5px;">Beine dehnen & lockeres Auslaufen</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TAG 2: OBERKÖRPER -->
+            <div class="training-day">
+                <div class="day-header">📅 SPLIT 2: Oberkörper (z.B. Donnerstag)</div>
+                <div class="day-content">
+                    <h3>🔥 Warm-Up (5 Minuten)</h3>
+                    <div class="exercise">
+                        <div class="exercise-name">Leichte Cardio + Dehnen</div>
+                        <div class="exercise-details">
+                            <span>⏱️ 5 min</span>
+                            <span>💪 leichte Intensität</span>
+                        </div>
+                    </div>
+                    
+                    <h3>💪 Haupttraining (35-40 Minuten)</h3>
+
+                    <div class="exercise">
+                        <div class="exercise-name">1. Rückenstrecker (Hyperextension)</div>
+                        <div class="exercise-details">
+                            <span>📊 3 Sätze × 12-15 Wdh</span>
+                            <span>🔄 60 sec Pause</span>
+                            <p style="margin-top: 5px;">Stärkt den unteren Rücken - perfekte Aufwärm-Übung & Verletzungsschutz!</p>
+                        </div>
+                        <div class="exercise-weight">
+                            <label>⚖️ Aktuelles Gewicht:</label>
+                            <input type="number" step="0.5" min="0" data-exercise="rueckenstrecker-oberkoerper" placeholder="0">
+                            <span class="unit">kg</span>
+                            <span class="saved-indicator">✓ gespeichert</span>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <div class="exercise-name">2. Bauchpresse (Maschine)</div>
+                        <div class="exercise-details">
+                            <span>📊 3 Sätze × 12-15 Wdh</span>
+                            <span>🔄 60 sec Pause</span>
+                            <p style="margin-top: 5px;">Trainiert die Bauchmuskulatur - sichtbares Sixpack & starker Core!</p>
+                        </div>
+                        <div class="exercise-weight">
+                            <label>⚖️ Aktuelles Gewicht:</label>
+                            <input type="number" step="0.5" min="0" data-exercise="bauchpresse-oberkoerper" placeholder="0">
+                            <span class="unit">kg</span>
+                            <span class="saved-indicator">✓ gespeichert</span>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <div class="exercise-name">3. Brustpresse (Maschine)</div>
+                        <div class="exercise-details">
+                            <span>📊 4 Sätze × 10-12 Wdh</span>
+                            <span>🔄 90 sec Pause</span>
+                            <p style="margin-top: 5px;">Schwere Phase für Brust, Schultern & Trizeps</p>
+                        </div>
+                        <div class="exercise-weight">
+                            <label>⚖️ Aktuelles Gewicht:</label>
+                            <input type="number" step="0.5" min="0" data-exercise="brustpresse" placeholder="0">
+                            <span class="unit">kg</span>
+                            <span class="saved-indicator">✓ gespeichert</span>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <div class="exercise-name">4. Latzug (Maschine)</div>
+                        <div class="exercise-details">
+                            <span>📊 4 Sätze × 10-12 Wdh</span>
+                            <span>🔄 90 sec Pause</span>
+                            <p style="margin-top: 5px;">Rückenbreite aufbauen - perfekt für V-Form!</p>
+                        </div>
+                        <div class="exercise-weight">
+                            <label>⚖️ Aktuelles Gewicht:</label>
+                            <input type="number" step="0.5" min="0" data-exercise="latzug" placeholder="0">
+                            <span class="unit">kg</span>
+                            <span class="saved-indicator">✓ gespeichert</span>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <div class="exercise-name">5. Schulterheben (Maschine)</div>
+                        <div class="exercise-details">
+                            <span>📊 4 Sätze × 10-12 Wdh</span>
+                            <span>🔄 90 sec Pause</span>
+                            <p style="margin-top: 5px;">Schultern aufbauen - macht breiter & stärker!</p>
+                        </div>
+                        <div class="exercise-weight">
+                            <label>⚖️ Aktuelles Gewicht:</label>
+                            <input type="number" step="0.5" min="0" data-exercise="schulterheben" placeholder="0">
+                            <span class="unit">kg</span>
+                            <span class="saved-indicator">✓ gespeichert</span>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <div class="exercise-name">6. Bizeps Curls (Kurzhantel/Maschine)</div>
+                        <div class="exercise-details">
+                            <span>📊 3 Sätze × 10-12 Wdh</span>
+                            <span>🔄 60 sec Pause</span>
+                            <p style="margin-top: 5px;">Isoliert den Bizeps - für starke, definierte Oberarme!</p>
+                        </div>
+                        <div class="exercise-weight">
+                            <label>⚖️ Aktuelles Gewicht:</label>
+                            <input type="number" step="0.5" min="0" data-exercise="bizeps-curls" placeholder="0">
+                            <span class="unit">kg</span>
+                            <span class="saved-indicator">✓ gespeichert</span>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <div class="exercise-name">7. Trizeps Curls (Pushdown/Maschine)</div>
+                        <div class="exercise-details">
+                            <span>📊 3 Sätze × 10-12 Wdh</span>
+                            <span>🔄 60 sec Pause</span>
+                            <p style="margin-top: 5px;">Isoliert den Trizeps - die Rückseite des Oberarms!</p>
+                        </div>
+                        <div class="exercise-weight">
+                            <label>⚖️ Aktuelles Gewicht:</label>
+                            <input type="number" step="0.5" min="0" data-exercise="trizeps-curls" placeholder="0">
+                            <span class="unit">kg</span>
+                            <span class="saved-indicator">✓ gespeichert</span>
+                        </div>
+                    </div>
+
+                    <h3>🏃 Cool-Down (5-10 Minuten)</h3>
+                    <div class="exercise">
+                        <div class="exercise-name">Dehnen + leichte Cardio</div>
+                        <div class="exercise-details">
+                            <span>⏱️ 5-10 min</span>
+                            <p style="margin-top: 5px;">Oberkörper dehnen & entspannen</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tips">
+            <h2>📋 WICHTIGE TRAININGS-TIPPS FÜR DICH</h2>
+            <div class="tips-grid">
+                <div class="tip">
+                    <h4>💪 Progressive Overload</h4>
+                    <p>Jede Woche: +1-2 Wiederholungen oder +2,5-5kg mehr Gewicht. Das ist das Geheimnis für Muskelaufbau!</p>
+                </div>
+                
+                <div class="tip">
+                    <h4>⏱️ Pausen zwischen Sätzen</h4>
+                    <p>Alle Übungen: 60-90 sec Pause. Das ist der Sweet-Spot für Muskelwachstum und Fettabbau!</p>
+                </div>
+                
+                <div class="tip">
+                    <h4>🏃 Cardio-Strategie</h4>
+                    <p><strong>Nicht direkt nach Gym!</strong> Lauf lieber: 1-2x pro Woche draußen, 30-45 Min, lockeres Tempo. Das verbrennt Kalorien ohne Muskelabbau.</p>
+                </div>
+                
+                <div class="tip">
+                    <h4>🔄 Ruhetage</h4>
+                    <p>Mindestens 2-3 Tage zwischen den Sessions. Muskelaufbau passiert in der Ruhe, nicht im Gym!</p>
+                </div>
+                
+                <div class="tip">
+                    <h4>🎯 Trainingswoche-Beispiel</h4>
+                    <p><strong>Mo:</strong> Split 1 (Beine) | <strong>Mi:</strong> Laufen (30 min) | <strong>Do:</strong> Split 2 (Oberkörper) | <strong>Sa/So:</strong> Laufen oder Ruhe</p>
+                </div>
+                
+                <div class="tip">
+                    <h4>📱 Tracking</h4>
+                    <p>Schreib auf: Gewichte, Wiederholungen, Sätze. So siehst du Fortschritt und bleibst motiviert!</p>
+                </div>
+                
+                <div class="tip">
+                    <h4>🎯 Technik vor Gewicht!</h4>
+                    <p>Lieber weniger Gewicht mit perfekter Technik als viel Gewicht mit schlechter Form. Das schützt vor Verletzungen!</p>
+                </div>
+                
+                <div class="tip">
+                    <h4>💧 Hydration</h4>
+                    <p>Trinke während des Trainings! Mindestens 500ml Wasser pro Session. Das verbessert Performance!</p>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <strong>⚠️ WICHTIG - Dein Plan ist PERFEKT für Anfänger bis Fortgeschrittene:</strong>
+                <p>✅ Alle Übungen an Maschinen = sicherer & einfacher zu lernen | ✅ 10-12 Wiederholungen = optimaler Muskelaufbau-Bereich | ✅ Kompakt & effizient = 45 Minuten reichen völlig | ✅ Beine + Oberkörper getrennt = maximale Erholung!</p>
+            </div>
+            
+            <div class="success-box">
+                <strong>✅ DEIN ERFOLGSPROGRAMM:</strong>
+                <p><strong>Gym:</strong> 2x pro Woche (45 min) | <strong>Laufen:</strong> 1-2x pro Woche draußen (30-45 min) | <strong>Ernährung:</strong> Gesund, proteinreich, Kaloriendefizit (Hühnchen-Reis-Pfanne!) | <strong>Schlafen:</strong> 7-8 Stunden + Magnesium | <strong>Ziel:</strong> 15kg in 4-6 Monaten! Du packst das! 🔥</p>
+            </div>
+            
+            <div class="info-box" style="margin-top: 20px; background: #e7f3ff; border-color: #0066cc;">
+                <strong style="color: #004085;">💡 BONUS-TIPP - Maschinentraining ist SMART:</strong>
+                <p style="color: #004085;">Maschinen sind perfekt für dich, weil: Sie führen die Bewegung | Du kannst dich auf das Gewicht konzentrieren | Geringeres Verletzungsrisiko | Schneller Wechsel zwischen Übungen | Perfekt für Anfänger & nach der Arbeit (wenn du müde bist)!</p>
+            </div>
+        </div>
+    </div>
+    <script>
+    (function() {
+        const STORAGE_KEY = 'training-weights';
+
+        function loadWeights() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveWeight(exerciseId, value) {
+            const weights = loadWeights();
+            if (value === '' || value === null) {
+                delete weights[exerciseId];
+            } else {
+                weights[exerciseId] = value;
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(weights));
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const weights = loadWeights();
+            document.querySelectorAll('input[data-exercise]').forEach(function(input) {
+                const id = input.dataset.exercise;
+                if (weights[id] !== undefined) {
+                    input.value = weights[id];
+                }
+                input.addEventListener('input', function() {
+                    saveWeight(id, this.value);
+                    const indicator = this.parentElement.querySelector('.saved-indicator');
+                    if (!indicator) return;
+                    indicator.classList.add('show');
+                    clearTimeout(indicator._timeout);
+                    indicator._timeout = setTimeout(function() {
+                        indicator.classList.remove('show');
+                    }, 1500);
+                });
+            });
+        });
+    })();
+    </script>
+</body>
+</html>
